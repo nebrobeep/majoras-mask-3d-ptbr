@@ -13,7 +13,7 @@ Fan translation patch for the **USA** version of Majora's Mask 3D, applied to yo
 ## What's new in v0.2.0
 
 - **6,049 translated messages** (98.3%), validated with **0 segment mismatches and 0 altered control commands** against the original `use.gmsg`.
-- **Official Zelda PT-BR glossary** (Rúpia, Fragmento de Coração, Recipiente de Coração, Cidade do Relógio, Pousada Caldeirão…) and natural, character-faithful dialogue, integrating the revision work from [@Zambesu](https://github.com/Zambesu)'s *Edição Amanhecer* with credit.
+- **Official Zelda PT-BR glossary** (Rúpia, Fragmento de Coração, Recipiente de Coração, Cidade do Relógio, Pousada Caldeirão…) and natural, character-faithful dialogue.
 - **PlayStation (✖ ● □ △) / Xbox (A B X Y) button symbols based on the connected controller** via `tools/controller_buttons.py`.
 - **Title screen credit:** *Tradução por nebrobeep*.
 - **Hardened installer:** validates both segment counts and control-command sequences, protecting events such as the Kafei mailbox / "Ka-ching!" from command displacement.
@@ -91,7 +91,6 @@ Requires Pillow (`pip install pillow`).
 ## Credits & legal
 
 - **Base, tools and validation:** [nebrobeep](https://github.com/nebrobeep/majoras-mask-3d-ptbr), with terminology reference to *Majora's Mask Recompiled em PtBr* by EduardoA (no text reused).
-- **Naturalness revision and official glossary (v0.2.0):** [@Zambesu](https://github.com/Zambesu) / *Edição Amanhecer*, integrated back into the original project with credit.
 - **HD textures:** *MM 3D 4K 3.0b* by Henriko (separate pack, not included here).
 - *The Legend of Zelda: Majora's Mask 3D* and its characters: Nintendo.
 
