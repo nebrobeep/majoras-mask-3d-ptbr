@@ -83,6 +83,21 @@ def main() -> int:
 
     changed = file.translate(valid)
     result = file.save(out)
+
+    # Proteção contra o bug dos comandos deslocados (ex.: "Ka-ching!" do correio):
+    # a sequência de comandos de cada mensagem deve ser idêntica à do original.
+    original = mm3d_pack.GmsgFile.load(gmsg)
+    cmds_bad = []
+    for message_id in changed:
+        before = [t.value for t in gmsg_text.decode(
+            original.message(message_id).payload) if t.kind == 'cmd']
+        after = [t.value for t in gmsg_text.decode(
+            file.message(message_id).payload) if t.kind == 'cmd']
+        if before != after:
+            cmds_bad.append(message_id)
+    if cmds_bad:
+        print(f'ERRO: comandos de controle alterados em {len(cmds_bad)} mensagens: {cmds_bad[:10]}')
+        return 1
     print(f'OK: {len(changed)} mensagens traduzidas -> {out}')
     print(f'   ({result["messages"]} mensagens validadas no arquivo)')
 
