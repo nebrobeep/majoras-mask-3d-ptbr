@@ -91,6 +91,7 @@ Requires Pillow (`pip install pillow`).
 ## Credits & legal
 
 - **Base, tools and validation:** [nebrobeep](https://github.com/nebrobeep/majoras-mask-3d-ptbr), with terminology reference to *Majora's Mask Recompiled em PtBr* by EduardoA (no text reused).
+- **Naturalness revision and official glossary (v0.2.0):** [@Zambesu](https://github.com/Zambesu), for [*Edição Amanhecer*](https://github.com/Zambesu/majoras-mask-3d-ptbr), a fork of this project whose naturalness and terminology improvements were partially incorporated into this release.
 - **HD textures:** *MM 3D 4K 3.0b* by Henriko (separate pack, not included here).
 - *The Legend of Zelda: Majora's Mask 3D* and its characters: Nintendo.
 
