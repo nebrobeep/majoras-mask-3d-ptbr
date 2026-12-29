@@ -1,133 +1,150 @@
-> English version: [README.en.md](README.en.md)
+# 🇧🇷 Majora's Mask 3D — Tradução PT-BR
 
-# 🇧🇷 Tradução PT-BR — The Legend of Zelda: Majora's Mask 3D
+Patch de tradução para **The Legend of Zelda: Majora's Mask 3D (USA)**. Aplique-o aos arquivos extraídos da sua própria cópia do jogo. **Este projeto não inclui ROM nem arquivos do jogo.**
 
-![Idioma](https://img.shields.io/badge/idioma-PT--BR-2e7d32)
-![Jogo](https://img.shields.io/badge/jogo-3DS%20USA-b71c1c)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-v0.2.0-6a1b9a)
-![Python](https://img.shields.io/badge/python-3.8%2B-3776ab)
-![Licença](https://img.shields.io/badge/ferramentas-MIT-6a1b9a)
+[⬇️ Baixar](https://github.com/nebrobeep/majoras-mask-3d-ptbr/releases/latest) · [Instalar](#-instalação-passo-a-passo) · [Capturas](#-veja-no-jogo) · [FAQ](#-dúvidas-frequentes) · [English](README.en.md)
 
-Patch de tradução para a versão **USA** de Majora's Mask 3D, aplicável sobre os seus próprios arquivos — sem distribuir ROM nem dados do jogo. Feito para **DekUI 2.0+** (e compatível com Azahar/Citra via LayeredFS).
+![Diálogo de Majora's Mask 3D com a tradução PT-BR](docs/screenshots/dialogo.webp)
 
-![Tela de título com crédito da tradução](docs/screenshots/dialogo.webp)
+| Idioma | Jogo | Versão | Emuladores |
+|---|---|---|---|
+| Português do Brasil | Majora's Mask 3D — USA | v0.2.0 | DekUI 2.0+, Azahar, Citra |
 
-## ✨ O que esta versão entrega
+## ✨ O que você vai encontrar
 
-- **6.049 mensagens traduzidas** (98,3% do arquivo; o restante são nomes próprios/placeholders), com validação **0 divergências e 0 comandos alterados** sobre o `use.gmsg` original.
-- **Glossário dos Zeldas oficiais em PT-BR**: Rúpia, Fragmento de Coração, Recipiente de Coração, Cidade do Relógio, Torre do Relógio, Pousada Caldeirão, Bolsa de Bombas… Diálogos naturais, trocadilhos adaptados e a voz de cada personagem preservada.
-- **Símbolos de botões PlayStation (✖ ● □ △) ou Xbox (A B X Y) conforme o controle conectado**, via `tools/controller_buttons.py`.
-- **Crédito na tela de título**: *Tradução por nebrobeep*.
-- **Instalador multiplataforma** (Windows/Linux) com validação rigorosa, que aborta se o `use.gmsg` não corresponder ou se algum comando de controle divergir (proteção contra travamentos em eventos como o correio do Kafei / "Ka-ching!").
+- **6.049 mensagens traduzidas**, com diálogos naturais, trocadilhos adaptados e personagens com sua própria voz.
+- **Terminologia familiar aos jogos Zelda oficiais em PT-BR**, como Rúpia, Fragmento de Coração, Cidade do Relógio e Pousada Caldeirão.
+- **Instalador para Windows e Linux** que valida seu arquivo e impede a aplicação de um patch incompatível.
+- Opção para exibir botões **PlayStation ou Xbox** conforme o controle conectado (recurso avançado; requer seu próprio pacote de texturas).
 
-[Instalar](#-instalação) · [Botões por controle](#-botões-ps--xbox) · [Capturas](#-capturas) · [Glossário](#-glossário) · [FAQ](#-perguntas-frequentes-e-erros-comuns)
+## 📥 Instalação passo a passo
 
-## 📦 Conteúdo
+### 1. Baixe os arquivos do projeto
 
-| Arquivo | Função |
+Abra **[a página da versão mais recente](https://github.com/nebrobeep/majoras-mask-3d-ptbr/releases/latest)**. Em *Assets*, baixe **Source code (zip)** e extraia o ZIP para uma pasta no computador. Isso inclui o instalador, as ferramentas e o patch.
+
+> Não baixe apenas `patch.json`: ele não é o instalador. O arquivo `patch.json` e as ferramentas também estão disponíveis nesta página do GitHub em **Code → Download ZIP**.
+
+### 2. Separe o arquivo do seu jogo
+
+Você precisa do arquivo original **`use.gmsg` da versão USA**, extraído da sua própria cópia do jogo. O patch não inclui esse arquivo. Se ainda não o extraiu, consulte o guia do emulador ou da ferramenta que você usa para extrair arquivos do seu jogo.
+
+### 3. Execute o instalador
+
+É necessário ter **Python 3.8 ou superior** instalado. Abra um terminal na pasta que você extraiu e execute:
+
+**Windows**
+
+```powershell
+py install.py
+```
+
+**Linux**
+
+```bash
+python3 install.py
+```
+
+Quando solicitado, informe o caminho do seu `use.gmsg`. O instalador cria `use.ptbr.gmsg` ao lado do arquivo original. Ele valida a compatibilidade antes de aplicar a tradução; se o arquivo não corresponder à versão USA esperada, interrompe a instalação sem aplicar o patch.
+
+### 4. Coloque a tradução no emulador
+
+**DekUI 2.0 ou superior**
+
+Rode o instalador apontando `--mods` para uma pasta temporária que você possa encontrar facilmente:
+
+```powershell
+py install.py --gmsg "C:\caminho\use.gmsg" --mods "C:\MM3D-PTBR"
+```
+
+No Linux:
+
+```bash
+python3 install.py --gmsg "/caminho/use.gmsg" --mods "/caminho/MM3D-PTBR"
+```
+
+No DekUI, importe a pasta `romfs` criada dentro de `MM3D-PTBR/0004000000125500/romfs` em **General → Fan translation**, ative a tradução e reinicie o jogo. O DekUI 2.0+ usa esse importador; não coloque o arquivo GMSG solto na pasta `mods`.
+
+**Azahar, Citra ou DekUI 1.x**
+
+Passe ao instalador a pasta `load/mods` do emulador. Ele criará a estrutura necessária:
+
+```bash
+python3 install.py --gmsg "/caminho/use.gmsg" --mods "/caminho/para/load/mods"
+```
+
+No Windows, use `py` no lugar de `python3`. Depois, ative o mod/LayeredFS de Majora's Mask 3D no emulador. O arquivo será instalado em `load/mods/0004000000125500/romfs/message/us/use.gmsg`.
+
+## 🖼️ Veja no jogo
+
+| Diálogo | Conversa com NPC |
 |---|---|
-| `patch.json` | Traduções por ID de mensagem (mesma contagem e ordem dos segmentos e comandos do original) |
-| `install.py` | Instalador terminal (Windows/Linux) com validação completa |
-| `tools/mm3d_pack.py`, `gmsg.py`, `gmsg_text.py` | Codec GMSG e aplicador do patch |
-| `tools/validate_patch.py` | Valida um `patch.json` contra o `use.gmsg` do usuário |
-| `tools/controller_buttons.py` | Gera e aplica variantes de botões PS/Xbox conforme o controle conectado |
+| ![Diálogo traduzido](docs/screenshots/dialogo.webp) | ![Conversa com NPC](docs/screenshots/dialogo-npc.webp) |
 
-## 🚀 Instalação
-
-**Via instalador (recomendado):**
-
-```
-python install.py
-```
-
-Ele pede o caminho do seu `use.gmsg` original (versão USA), aplica o patch, valida segmentos **e** comandos de controle, e pode instalar direto na pasta de mods.
-
-Sem perguntas:
-
-```
-python install.py --gmsg /caminho/use.gmsg --out use.ptbr.gmsg --mods /caminho/load/mods
-```
-
-**No DekUI 2.0+:** importe a pasta `romfs` gerada em **General → Fan translation**, ative e reinicie o jogo. O DekUI 2.0 rejeita GMSG solto na pasta `mods`.
-**Citra / Azahar / DekUI 1.x:** copie para `load/mods/0004000000125500/romfs/message/us/use.gmsg`.
-
-## 🎮 Botões PS / Xbox
-
-O script gera as variantes **a partir do seu próprio pacote de texturas** (nada do jogo é distribuído) e troca os símbolos nos atlas do HUD mantendo nome, hash, dimensões e modo:
-
-```
-python3 tools/controller_buttons.py generate        # cria variantes PS e Xbox
-python3 tools/controller_buttons.py apply --auto    # detecta o controle conectado
-python3 tools/controller_buttons.py watch           # troca automaticamente ao conectar/desconectar
-python3 tools/controller_buttons.py apply --ps      # força PlayStation
-python3 tools/controller_buttons.py apply --xbox    # força Xbox
-python3 tools/controller_buttons.py apply --default # restaura o padrão
-```
-
-No Linux detecta DualSense/DualShock vs Xbox por `/proc/bus/input/devices`; no Windows usa XInput. Requer Pillow (`pip install pillow`).
-
-## 🖼️ Capturas
-
-| Captura | O que mostra |
+| Menu e instruções | Cena em Termina |
 |---|---|
-| ![Diálogo no jogo](docs/screenshots/dialogo.webp) | Diálogo traduzido com destaque de cor e indicação de avanço no HUD |
-| ![Diálogo com NPC](docs/screenshots/dialogo-npc.webp) | Conversa com personagem: naturalidade e nomes próprios preservados |
-| ![Menu / instruções](docs/screenshots/menu.webp) | Interface e orientações em português |
-| ![Cena do jogo](docs/screenshots/cena.webp) | Cena em Termina com textos e HUD integrados |
+| ![Menu traduzido](docs/screenshots/menu.webp) | ![Cena em Termina](docs/screenshots/cena.webp) |
 
-Todas em `docs/screenshots/` (WebP otimizado). A imagem de capa do README é a primeira.
+## 📖 Exemplos de terminologia
 
-## 📖 Glossário (amostra)
-
-| Original | PT-BR |
+| Original | Tradução |
 |---|---|
 | Rupee / Rupees | Rúpia / Rúpias |
 | Heart Piece / Heart Container | Fragmento de Coração / Recipiente de Coração |
-| Clock Town / North Clock Town | Cidade do Relógio / Norte da Cidade do Relógio |
-| Clock Tower / Stock Pot Inn | Torre do Relógio / Pousada Caldeirão |
-| Bomb Bag / Big Bomb Bag | Bolsa de Bombas / Bolsa de Bombas Grande |
-| Song of Time | Canção do Tempo |
-| Great Fairy | Grande Fada |
+| Clock Town / Clock Tower | Cidade do Relógio / Torre do Relógio |
+| Stock Pot Inn | Pousada Caldeirão |
+| Song of Time / Great Fairy | Canção do Tempo / Grande Fada |
 
-Nomes de personagens e lugares sem adaptação oficial (Link, Zelda, Skull Kid, Kafei, Anju, Termina, Romani…) são mantidos.
+Nomes sem adaptação oficial, como Link, Zelda, Skull Kid, Kafei, Anju e Termina, são mantidos.
 
-## ✅ Compatibilidade e versões testadas
+## 🎮 Símbolos de botões PlayStation / Xbox
 
-- **Jogo:** The Legend of Zelda: Majora's Mask 3D — **USA** (`use.gmsg` com 6.152 mensagens).
-- **Emuladores:** DekUI 2.0.0+ (importador *Fan translation*); Citra, Azahar e DekUI 1.x (LayeredFS).
-- **Sistemas:** Linux e Windows — Python 3.8+.
-- **Validação:** `python3 tools/validate_patch.py patch.json /seu/use.gmsg` → `ok=6049 divergentes=0 ausentes=0`.
+O script `tools/controller_buttons.py` pode gerar e aplicar variantes de botões às texturas do HUD **a partir do seu próprio pacote de texturas**. Não é necessário para instalar a tradução. Requer Pillow (`pip install pillow`).
 
-## ❓ Perguntas frequentes e erros comuns
+```bash
+python3 tools/controller_buttons.py generate
+python3 tools/controller_buttons.py apply --auto
+```
 
-**O instalador informa "divergências" / "comandos alterados"**
-Você não está usando o `use.gmsg` original da versão USA (pode ser PAL, JP ou modificado). Extraia o arquivo limpo da sua própria cópia do jogo.
+No Windows, use `py` no lugar de `python3`. Consulte `python3 tools/controller_buttons.py --help` para outras opções.
 
-**No DekUI 2.0 o GMSG na pasta `mods` não carrega**
-Use **General → Fan translation** → importe a pasta `romfs`, ative e reinicie. O caminho `load/mods/...` é para Citra/Azahar/DekUI 1.x.
+## ❓ Dúvidas frequentes
 
-**Mensagens do DekUI (ex.: Classic Saving) continuam em inglês**
-Pertencem ao emulador, não ao jogo, e não fazem parte deste patch.
+**Preciso de uma ROM ou o projeto inclui o jogo?**
 
-**Editei uma textura e o jogo não reconheceu**
-No DekUI/Citra, cada PNG é casado por **hash de 64 bits no nome**: `tex1_LARGxALT_HASH_FORMAT_mip0.png`. Mantenha **exatamente o mesmo nome/hash**, mesmas dimensões (potência de 2), mesmo modo/alfa, coloque em `user/load/textures/0004000000125500/` e deixe **Use Custom Textures** ativado. Use `tools/controller_buttons.py` para não errar isso.
+Não. Você precisa ter sua própria cópia do jogo e extrair dela o `use.gmsg`. O repositório contém apenas o patch e as ferramentas.
 
-**O jogo trava ao depositar a carta do Kafei / "Ka-ching!"**
-Esse sintoma ocorreu quando um fork reposicionou comandos de controle dentro do GMSG. Nesta versão a sequência de comandos é **idêntica ao original** e o instalador bloqueia qualquer divergência. Se ainda ocorrer, abra uma issue com o ID da mensagem e captura.
+**O patch funciona com qualquer versão do jogo?**
 
-**Ainda aparecem texturas em japonês, alemão ou inglês**
-O patch cobre o **texto do jogo** (`use.gmsg`); pacotes HD de terceiros podem ter idiomas mistos. Desative *Use Custom Textures* para testar sem eles.
+Ele foi preparado para a versão **USA**. Versões de outras regiões ou arquivos modificados podem não ser compatíveis; o instalador verifica isso e interrompe a aplicação se encontrar divergências.
 
-**Como relatar um erro**
-Abra uma issue com versão do jogo e do emulador, sistema, ID da mensagem (se souber) e captura. Para sugestões, use o modelo *Sugestão de tradução*.
+**O instalador encontrou divergências ou comandos alterados. O que faço?**
+
+Confira se selecionou o `use.gmsg` original da versão USA. Não use um arquivo já traduzido, modificado ou de outra região.
+
+**O jogo continua mostrando mensagens do DekUI em inglês.**
+
+Mensagens próprias do emulador (por exemplo, “Classic Saving”) não fazem parte do jogo e não são traduzidas pelo patch.
+
+**Algumas texturas ainda aparecem em outro idioma.**
+
+O patch traduz o texto do jogo, não as texturas de pacotes HD de terceiros. Desative *Use Custom Textures* para verificar.
+
+**O jogo travou ao enviar a carta do Kafei / “Ka-ching!”**
+
+O instalador valida que os comandos de controle permaneçam na sequência original. Se o problema persistir, abra uma [issue](https://github.com/nebrobeep/majoras-mask-3d-ptbr/issues/new/choose) com seu emulador, sistema e uma captura.
+
+**Como reporto um erro ou sugiro uma tradução?**
+
+Use [Relatar um problema](https://github.com/nebrobeep/majoras-mask-3d-ptbr/issues/new?template=bug.md) ou [Sugerir uma tradução](https://github.com/nebrobeep/majoras-mask-3d-ptbr/issues/new?template=sugestao.md). Inclua o emulador, o sistema, o contexto e uma captura, se possível.
 
 ## 🙏 Créditos
 
-- **Base, ferramentas e validação:** [nebrobeep](https://github.com/nebrobeep/majoras-mask-3d-ptbr), com referência de terminologia ao pack *Majora's Mask Recompiled em PtBr*, de EduardoA (sem reutilização do texto).
+- **Projeto, ferramentas e validação:** [nebrobeep](https://github.com/nebrobeep/majoras-mask-3d-ptbr).
 - **Naturalização e glossário oficial (v0.2.0):** [@Zambesu](https://github.com/Zambesu), pela [*Edição Amanhecer*](https://github.com/Zambesu/majoras-mask-3d-ptbr), fork deste projeto cujas melhorias de naturalidade e terminologia foram parcialmente incorporadas a este release.
 - **Texturas HD:** pack *MM 3D 4K 3.0b* de Henriko (distribuído separadamente, não incluído aqui).
-- *The Legend of Zelda: Majora's Mask 3D* e personagens: Nintendo.
+- *The Legend of Zelda: Majora's Mask 3D* e seus personagens: Nintendo.
 
 ## ⚖️ Aviso e licença
 
-Projeto de fã, gratuito, sem vínculo com a Nintendo. Este repositório **não distribui a ROM nem os dados completos do jogo**: apenas o patch, aplicável aos arquivos que você já possui. Ferramentas e instalador sob MIT; veja `LICENSE`.
+Projeto de fã, gratuito e sem vínculo com a Nintendo. Este repositório não distribui ROM nem dados completos do jogo. Ferramentas e instalador estão sob a licença MIT; veja [`LICENSE`](LICENSE).
