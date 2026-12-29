@@ -15,7 +15,7 @@ Patch de tradução para a versão **USA** de Majora's Mask 3D, aplicável sobre
 ## ✨ O que esta versão entrega
 
 - **6.049 mensagens traduzidas** (98,3% do arquivo; o restante são nomes próprios/placeholders), com validação **0 divergências e 0 comandos alterados** sobre o `use.gmsg` original.
-- **Glossário dos Zeldas oficiais em PT-BR**: Rúpia, Fragmento de Coração, Recipiente de Coração, Cidade do Relógio, Torre do Relógio, Pousada Caldeirão, Bolsa de Bombas… Diálogos naturais, trocadilhos adaptados e a voz de cada personagem preservada (a partir da revisão da *Edição Amanhecer*, de @Zambesu, integrada a este projeto com crédito).
+- **Glossário dos Zeldas oficiais em PT-BR**: Rúpia, Fragmento de Coração, Recipiente de Coração, Cidade do Relógio, Torre do Relógio, Pousada Caldeirão, Bolsa de Bombas… Diálogos naturais, trocadilhos adaptados e a voz de cada personagem preservada.
 - **Símbolos de botões PlayStation (✖ ● □ △) ou Xbox (A B X Y) conforme o controle conectado**, via `tools/controller_buttons.py`.
 - **Crédito na tela de título**: *Tradução por nebrobeep*.
 - **Instalador multiplataforma** (Windows/Linux) com validação rigorosa, que aborta se o `use.gmsg` não corresponder ou se algum comando de controle divergir (proteção contra travamentos em eventos como o correio do Kafei / "Ka-ching!").
