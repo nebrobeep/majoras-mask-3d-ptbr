@@ -55,16 +55,31 @@ def main() -> int:
 
     file = mm3d_pack.GmsgFile.load(gmsg)
     valid = {}
+    problems = []
     for message_id, segments in messages.items():
         entry = file.message(message_id)
         if entry is None:
+            problems.append(f'  ID {message_id}: ausente no seu use.gmsg')
             continue
         try:
             count = sum(1 for token in gmsg_text.decode(entry.payload) if token.kind == 'text')
-        except Exception:
+        except Exception as exc:
+            problems.append(f'  ID {message_id}: não foi possível decodificar ({exc})')
             continue
         if len(segments) == count:
             valid[message_id] = segments
+        else:
+            problems.append(
+                f'  ID {message_id}: esperados {count} segmentos, patch tem {len(segments)}'
+            )
+
+    if problems:
+        print('ERRO: seu use.gmsg não corresponde a este patch '
+              '(use a versão USA original do jogo).')
+        print('\n'.join(problems[:20]))
+        if len(problems) > 20:
+            print(f'  ... e mais {len(problems) - 20} divergências')
+        return 1
 
     changed = file.translate(valid)
     result = file.save(out)
