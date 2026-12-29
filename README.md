@@ -124,7 +124,6 @@ Abra uma issue com versão do jogo e do emulador, sistema, ID da mensagem (se so
 ## 🙏 Créditos
 
 - **Base, ferramentas e validação:** [nebrobeep](https://github.com/nebrobeep/majoras-mask-3d-ptbr), com referência de terminologia ao pack *Majora's Mask Recompiled em PtBr*, de EduardoA (sem reutilização do texto).
-- **Revisão semântica, naturalidade e glossário oficial (v0.2.0):** [@Zambesu](https://github.com/Zambesu) / *Edição Amanhecer*, integrados de volta ao projeto original com autorização e crédito.
 - **Texturas HD:** pack *MM 3D 4K 3.0b* de Henriko (distribuído separadamente, não incluído aqui).
 - *The Legend of Zelda: Majora's Mask 3D* e personagens: Nintendo.
 
